@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+
+<body>
+
+    <h1>Welcome, {{ username }}!</h1>
+
+    <p>You are successfully logged in.</p>
+
+    <p>
+        <a href="{{ url_for('reset_password') }}">
+            Reset Password
+        </a>
+    </p>
+
+    <p>
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+    </p>
+
+</body>
+</html>
