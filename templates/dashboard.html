@@ -1,26 +1,120 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Cloud Project</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
 </head>
 
 <body>
 
-    <h1>Welcome, {{ username }}!</h1>
+    <div class="dashboard-container">
 
-    <p>You are successfully logged in.</p>
+        <nav class="navbar">
 
-    <p>
-        <a href="{{ url_for('reset_password') }}">
-            Reset Password
-        </a>
-    </p>
+            <div class="brand">
+                ☁️ Cloud Project
+            </div>
 
-    <p>
-        <a href="{{ url_for('logout') }}">
-            Logout
-        </a>
-    </p>
+            <div class="nav-links">
+                <a href="{{ url_for('reset_password') }}">
+                    Change Password
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    Logout
+                </a>
+            </div>
+
+        </nav>
+
+        <main class="dashboard-content">
+
+            <div class="welcome-card">
+
+                <div>
+                    <p class="small-text">
+                        Welcome back 👋
+                    </p>
+
+                    <h1>
+                        {{ username }}
+                    </h1>
+
+                    <p class="dashboard-description">
+                        You are successfully logged in to your cloud application.
+                    </p>
+                </div>
+
+                <div class="status-badge">
+                    ● Account Active
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="info-card">
+
+                    <div class="card-icon">
+                        👤
+                    </div>
+
+                    <h3>
+                        Account
+                    </h3>
+
+                    <p>
+                        Your account is active and secure.
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <div class="card-icon">
+                        🔐
+                    </div>
+
+                    <h3>
+                        Security
+                    </h3>
+
+                    <p>
+                        Your password is securely hashed.
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <div class="card-icon">
+                        ☁️
+                    </div>
+
+                    <h3>
+                        Cloud
+                    </h3>
+
+                    <p>
+                        Application deployed on AWS EC2.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
 
 </body>
+
 </html>

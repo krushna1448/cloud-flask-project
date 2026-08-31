@@ -1,56 +1,219 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Admin Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Cloud Project</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
 </head>
 
 <body>
 
-    <h1>Admin Dashboard</h1>
+    <div class="admin-container">
 
-    <h2>Statistics</h2>
+        <!-- Navigation -->
 
-    <p>
-        Total Users:
-        <strong>{{ total_users }}</strong>
-    </p>
+        <nav class="admin-navbar">
 
-    <p>
-        Total Admins:
-        <strong>{{ total_admins }}</strong>
-    </p>
+            <div class="admin-brand">
+                ☁️ Cloud Project
+            </div>
 
-    <h2>Registered Users</h2>
+            <div class="admin-nav-right">
 
-    <table border="1" cellpadding="8">
+                <span class="admin-user">
+                    👤 {{ session.get('admin_username') }}
+                </span>
 
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Username</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th>Created At</th>
-            </tr>
-        </thead>
+                <a href="{{ url_for('logout') }}" class="admin-logout">
+                    Logout
+                </a>
 
-        <tbody>
+            </div>
 
-            {% for user in users %}
+        </nav>
 
-            <tr>
-                <td>{{ user.id }}</td>
-                <td>{{ user.username }}</td>
-                <td>{{ user.email }}</td>
-                <td>{{ user.role }}</td>
-                <td>{{ user.created_at }}</td>
-            </tr>
 
-            {% endfor %}
+        <!-- Main Content -->
 
-        </tbody>
+        <main class="admin-content">
 
-    </table>
+            <div class="admin-header">
+
+                <div>
+                    <p class="admin-label">
+                        Administration
+                    </p>
+
+                    <h1>
+                        Admin Dashboard
+                    </h1>
+
+                    <p>
+                        Monitor users and manage your application.
+                    </p>
+                </div>
+
+                <div class="admin-status">
+                    ● System Online
+                </div>
+
+            </div>
+
+
+            <!-- Statistics -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        👥
+                    </div>
+
+                    <div>
+                        <p class="stat-title">
+                            Total Users
+                        </p>
+
+                        <h2>
+                            {{ total_users }}
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🛡️
+                    </div>
+
+                    <div>
+                        <p class="stat-title">
+                            Total Admins
+                        </p>
+
+                        <h2>
+                            {{ total_admins }}
+                        </h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Users -->
+
+            <section class="users-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>
+                            Registered Users
+                        </h2>
+
+                        <p>
+                            All accounts registered in the application.
+                        </p>
+                    </div>
+
+                    <span class="user-count">
+                        {{ total_users }} Users
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table class="users-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Created</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for user in users %}
+
+                            <tr>
+
+                                <td>
+                                    #{{ user.id }}
+                                </td>
+
+                                <td class="username-cell">
+                                    {{ user.username }}
+                                </td>
+
+                                <td>
+                                    {{ user.email }}
+                                </td>
+
+                                <td>
+
+                                    {% if user.role == 'admin' %}
+
+                                    <span class="role admin-role">
+                                        Admin
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="role user-role">
+                                        User
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+                                    {{ user.created_at }}
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    No users registered yet.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
 
 </body>
+
 </html>
